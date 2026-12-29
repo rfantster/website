@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Woodworking — Robert Fant's projects. The Shed: an 18 × 20 ft open-front shed with a three-zone east-wall wood storage proposal, shown in an interactive 3D model and floor plan. The Porch: a new project, details to come." />
+<link rel="icon" href="data:," />
+<title>Woodworking — Robert Fant's projects</title>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#faf6ef; --surface:#fffdf8; --surface-alt:#efe6d8;
+    --text:#2b2118; --dim:#6f5f4c; --border:#e0d3bd;
+    --accent:#6b3f22; --on-accent:#fdf6ea;
+    --brass:#a8741f; --sage:#5f7161; --sage-soft:#e3e9df;
+    --shadow:0 1px 3px rgba(74,53,32,.10),0 6px 18px rgba(74,53,32,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d1610; --surface:#2a2016; --surface-alt:#362a1c;
+      --text:#f2e8d8; --dim:#c0ab90; --border:#4a3a28;
+      --accent:#d29a5b; --on-accent:#2b1c0e;
+      --brass:#d9a94e; --sage:#9db3a1; --sage-soft:#2e3a2f;
+      --shadow:0 1px 3px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 56px}
+  h1,h2,h3,.display{font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
+  a{color:var(--accent)}
+  button{font:inherit;min-height:40px;cursor:pointer}
+  :focus-visible{outline:3px solid var(--brass);outline-offset:2px;border-radius:6px}
+
+  .ruler{height:14px;opacity:.55;margin-top:6px;
+    background-image:
+      repeating-linear-gradient(to right,var(--brass) 0 1.5px,transparent 1.5px 12px),
+      repeating-linear-gradient(to right,var(--brass) 0 1.5px,transparent 1.5px 60px);
+    background-size:100% 7px,100% 14px;background-repeat:repeat-x;background-position:top left}
+
+  header.site{padding:26px 0 6px}
+  header.site h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.12;margin:0}
+  header.site .sub{margin:8px 0 0;color:var(--dim);font-size:1.08rem;max-width:36em}
+  .grain{height:10px;border-radius:5px;margin:18px 0 4px;
+    background:
+      repeating-linear-gradient(93deg,rgba(107,63,34,.20) 0 2px,transparent 2px 9px),
+      linear-gradient(90deg,#8a5a33,#b0824f 45%,#96683c 75%,#7c4f2a)}
+  @media (prefers-color-scheme: dark){ .grain{opacity:.75} }
+
+  .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 6px;
+    font-weight:650;text-decoration:none;font-size:1.02rem}
+  .back:hover{text-decoration:underline;text-underline-offset:4px}
+
+  /* Project list */
+  .projects{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+  .project-card{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);
+    background:var(--surface);border:1px solid var(--border);border-radius:18px;
+    padding:20px;box-shadow:var(--shadow)}
+  .project-card:hover{border-color:var(--brass)}
+  .project-card .grow{flex:1;min-width:0}
+  .project-card h2{margin:0;font-size:1.65rem;line-height:1.2}
+  .project-card p{margin:5px 0 0;color:var(--dim)}
+  .project-card .meta{margin-top:8px;font-size:.95rem;color:var(--dim)}
+  .chev{font-size:1.9rem;line-height:1;color:var(--dim);flex:none}
+  .badge{flex:none;border-radius:999px;padding:4px 13px;font-size:.88rem;font-weight:700}
+  .badge.planned{background:var(--accent);color:var(--on-accent)}
+  .badge.idea{background:var(--surface-alt);color:var(--text);border:1px solid var(--border)}
+  @media (max-width:520px){
+    .project-card{padding:17px 16px;gap:10px}
+    .project-card h2{font-size:1.45rem}
+    .chev{display:none}
+  }
+
+  section.page[hidden]{display:none}
+  .page h2.title{font-size:clamp(1.9rem,5.5vw,2.6rem);margin:2px 0 0;line-height:1.15}
+  .title-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .lede{font-size:1.08rem;max-width:42em}
+  .lede strong{white-space:nowrap}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;
+    padding:20px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 8px;font-size:1.3rem}
+  .grid2{display:grid;gap:14px;margin-top:14px}
+  @media (min-width:700px){ .grid2{grid-template-columns:1fr 1fr} }
+  .muted{color:var(--dim)} .small{font-size:.94rem}
+
+  /* 3D model */
+  .model{margin-top:16px;overflow:hidden;padding:0}
+  .stage{position:relative;height:min(62vh,560px);min-height:400px;background:#cfe0e8;touch-action:none}
+  .stage canvas{display:block;width:100%;height:100%;cursor:grab}
+  .stage canvas:active{cursor:grabbing}
+  .tag{position:absolute;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;
+    background:rgba(43,33,24,.88);color:#fdf6ea;border:1px solid rgba(253,246,234,.55);
+    border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;line-height:1.5;
+    font-family:Georgia,serif}
+  .tag.zone{background:rgba(84,102,86,.94)}
+  .tag.open{background:rgba(107,63,34,.94);font-size:13.5px;padding:3px 13px}
+  @media (max-width:560px){ .tag.minor{display:none} .tag{font-size:11.5px;padding:1px 8px} }
+  .model-bar{border-top:1px solid var(--border);padding:12px 16px 16px}
+  .model-bar p{margin:0;color:var(--dim);font-size:.95rem}
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .btn{border:1px solid var(--border);background:var(--surface-alt);color:var(--text);
+    border-radius:999px;padding:7px 16px;font-size:.95rem;font-weight:600}
+  .btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .btn.toggle[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn.toggle[aria-pressed="true"]{color:#16211a} }
+
+  /* Zones + measurements */
+  ol.zones{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+  ol.zones li{display:flex;gap:12px}
+  .zonenum{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sage);color:#fff;
+    font-family:Georgia,serif;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  @media (prefers-color-scheme: dark){ .zonenum{color:#16211a} }
+  ol.zones p{margin:2px 0 0;color:var(--dim)}
+  table.measure{width:100%;border-collapse:collapse;margin-top:4px}
+  table.measure th,table.measure td{text-align:left;padding:9px 6px;vertical-align:top;
+    border-bottom:1px solid var(--border)}
+  table.measure tr:last-child th,table.measure tr:last-child td{border-bottom:none}
+  table.measure th{font-weight:650;width:46%}
+  table.measure td{font-variant-numeric:tabular-nums}
+  @media (max-width:480px){
+    table.measure th,table.measure td{display:block;width:auto;padding:3px 2px;border-bottom:none}
+    table.measure tr{display:block;padding:8px 0;border-bottom:1px solid var(--border)}
+    table.measure tr:last-child{border-bottom:none}
+    table.measure td{color:var(--dim);padding-top:0}
+  }
+  .plan-svg{display:block;width:100%;max-width:360px;height:auto;margin:6px auto 2px}
+  .empty{border:1.5px dashed var(--border);border-radius:18px;background:var(--surface);
+    padding:34px 24px;text-align:center;margin-top:18px}
+  .empty h3{margin:0;font-size:1.45rem}
+  .empty p{color:var(--dim);max-width:32em;margin:10px auto 0}
+  footer{margin-top:44px;border-top:1px solid var(--border);padding-top:16px;
+    color:var(--dim);font-size:.95rem;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+  footer a{min-height:32px;display:inline-flex;align-items:center}
+  @media print{
+    .model-bar,.back{display:none}
+    section.page[hidden]{display:block}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ruler" aria-hidden="true"></div>
+
+  <!-- ============ PROJECT LIST ============ -->
+  <section class="page" id="view-home" aria-label="Project list">
+    <header class="site">
+      <h1>Woodworking</h1>
+      <p class="sub">Robert Fant&rsquo;s projects — plans, measurements, and models from the shop, kept where anybody can have a look.</p>
+      <div class="grain" aria-hidden="true"></div>
+    </header>
+
+    <ul class="projects">
+      <li>
+        <a class="project-card" href="#shed" aria-label="Open The Shed">
+          <span class="grow">
+            <h2>The Shed</h2>
+            <p>An empty three-walled shed, open to the south — and a plan to build wood storage along its east wall for lumber, sheet goods, and offcuts.</p>
+            <span class="meta">Interactive 3D model &amp; floor plan &middot; 10 measurements</span>
+          </span>
+          <span class="badge planned">Planned</span>
+          <span class="chev" aria-hidden="true">&rsaquo;</span>
+        </a>
+      </li>
+      <li>
+        <a class="project-card" href="#porch" aria-label="Open The Porch">
+          <span class="grow">
+            <h2>The Porch</h2>
+            <p>A new project, just getting started.</p>
+            <span class="meta">Details to come</span>
+          </span>
+          <span class="badge idea">Idea</span>
+          <span class="chev" aria-hidden="true">&rsaquo;</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ THE SHED ============ -->
+  <section class="page" id="view-shed" aria-label="The Shed" hidden>
+    <a class="back" href="#projects"><span aria-hidden="true">&larr;</span> All projects</a>
+    <div class="title-row">
+      <h2 class="title">The Shed</h2>
+      <span class="badge planned">Planned</span>
+    </div>
+    <p class="lede">
+      Your shed — <strong>18 &times; 20 ft, open to the south</strong>. Three walls (north, east, west),
+      south side open. The single-slope roof runs from <strong>18 ft high at the open south face</strong>
+      down to <strong>about 17 ft at the north wall</strong>. Right now it&rsquo;s an empty shell; the
+      project is to build wood storage units along the east wall for a mix of lumber, sheet goods, and offcuts.
+    </p>
+    <p class="lede">
+      Along the east wall below is a first-pass storage proposal in three zones — a storage run about
+      2&nbsp;ft deep along the full 20&nbsp;ft wall. A starting point to adjust, not a final plan.
+    </p>
+
+    <div class="card model">
+      <div class="stage" id="stage">
+        <canvas id="shed-canvas" tabindex="0" role="img"
+          aria-label="Interactive 3D model of the shed, drawn to scale: 18 feet wide, 20 feet deep, 18 feet high at the open south face sloping to about 17 feet at the north wall, with three labeled storage zones along the east wall — sheet goods at the south end, a lumber rack in the middle, and shelving at the north end. Drag to spin, pinch or scroll to zoom."></canvas>
+      </div>
+      <div class="model-bar">
+        <p>Drag to spin &middot; pinch or scroll to zoom &middot; two fingers to pan</p>
+        <div class="btnrow" role="group" aria-label="Camera views">
+          <button type="button" class="btn view-btn" data-view="corner" aria-pressed="true">Corner view</button>
+          <button type="button" class="btn view-btn" data-view="south" aria-pressed="false">From the south</button>
+          <button type="button" class="btn view-btn" data-view="east" aria-pressed="false">East wall</button>
+          <button type="button" class="btn view-btn" data-view="top" aria-pressed="false">Top down</button>
+        </div>
+        <div class="btnrow" role="group" aria-label="Model options">
+          <button type="button" class="btn toggle" id="toggle-roof" aria-pressed="true">Roof on</button>
+          <button type="button" class="btn toggle" id="toggle-storage" aria-pressed="true">Storage on</button>
+          <button type="button" class="btn toggle" id="toggle-labels" aria-pressed="true">Labels on</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Floor plan</h3>
+        <svg class="plan-svg" viewBox="0 0 380 352" role="img"
+          aria-label="Floor plan: 18 feet wide east to west, 20 feet deep north to south, south side open, with sheet goods storage at the south end of the east wall, a lumber rack in the middle, and shelving at the north end">
+          <g stroke="var(--accent)" fill="var(--accent)">
+            <line x1="40" y1="86" x2="40" y2="52" stroke-width="2.5"/>
+            <polygon points="40,38 32,54 48,54" stroke="none"/>
+          </g>
+          <text x="40" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">N</text>
+          <rect x="78" y="46" width="225" height="250" fill="var(--surface-alt)"/>
+          <rect x="278" y="46" width="25" height="75" fill="var(--sage)" opacity="0.55"/>
+          <rect x="278" y="121" width="25" height="100" fill="var(--sage)" opacity="0.9"/>
+          <rect x="278" y="221" width="25" height="75" fill="var(--sage)" opacity="0.4"/>
+          <text x="290" y="89" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">3</text>
+          <text x="290" y="177" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">2</text>
+          <text x="290" y="264" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">1</text>
+          <g stroke="var(--accent)" stroke-width="7" stroke-linecap="square">
+            <line x1="78" y1="46" x2="303" y2="46"/>
+            <line x1="303" y1="46" x2="303" y2="296"/>
+            <line x1="78" y1="46" x2="78" y2="296"/>
+          </g>
+          <line x1="78" y1="296" x2="303" y2="296" stroke="var(--brass)" stroke-width="3.5" stroke-dasharray="9 7"/>
+          <rect x="71" y="289" width="14" height="14" fill="var(--accent)"/>
+          <rect x="296" y="289" width="14" height="14" fill="var(--accent)"/>
+          <text x="190" y="34" text-anchor="middle" font-size="14" font-weight="600" fill="var(--dim)">NORTH WALL &middot; ~17 FT</text>
+          <text x="190" y="322" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">SOUTH — OPEN &middot; 18 FT HIGH</text>
+          <text x="190" y="342" text-anchor="middle" font-size="14" fill="var(--dim)">18 ft east–west</text>
+          <text x="62" y="171" text-anchor="middle" font-size="14" fill="var(--dim)" transform="rotate(-90 62 171)">20 ft north–south</text>
+          <text x="322" y="176" font-size="13" font-weight="600" fill="var(--dim)">EAST</text>
+          <text x="96" y="176" font-size="13" font-weight="600" fill="var(--dim)">WEST</text>
+        </svg>
+        <p class="muted small" style="margin:4px 0 0">North at the top. The shaded strip is the proposed storage run, about 2&nbsp;ft deep along the east wall.</p>
+      </div>
+
+      <div class="card">
+        <h3>East wall — three zones</h3>
+        <ol class="zones">
+          <li>
+            <span class="zonenum" aria-hidden="true">1</span>
+            <div>
+              <strong>Sheet goods</strong> <span class="muted">(south end, ~6&nbsp;ft of wall)</span>
+              <p>Vertical slots by the open front, so plywood and sheet goods slide in and out without a fight — leaning dividers, sheets standing on edge.</p>
+            </div>
+          </li>
+          <li>
+            <span class="zonenum" aria-hidden="true">2</span>
+            <div>
+              <strong>Lumber rack</strong> <span class="muted">(middle, ~8&nbsp;ft of wall)</span>
+              <p>Cantilever arms off uprights for long boards, stacked flat at several heights so every length is visible and reachable.</p>
+            </div>
+          </li>
+          <li>
+            <span class="zonenum" aria-hidden="true">3</span>
+            <div>
+              <strong>Shelving</strong> <span class="muted">(north end, ~6&nbsp;ft of wall)</span>
+              <p>Two shelving bays for short boards, offcuts, and bins — the stuff that doesn&rsquo;t need the long rack.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="muted small" style="margin:16px 0 0">
+          Still to decide: exact zone lengths, rack arm heights and spacing, shelf heights, bin sizes,
+          and whether to leave a gap at the north-east corner. The model above shows the proposal to scale.
+        </p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>Measurements</h3>
+      <table class="measure">
+        <tbody>
+          <tr><th scope="row">Shed width (east–west)</th><td>18 ft</td></tr>
+          <tr><th scope="row">Shed depth (north–south)</th><td>20 ft</td></tr>
+          <tr><th scope="row">South open face height</th><td>18 ft</td></tr>
+          <tr><th scope="row">North wall height</th><td>about 17 ft</td></tr>
+          <tr><th scope="row">Roof</th><td>single slope, south high to north low (1 ft drop over 20 ft)</td></tr>
+          <tr><th scope="row">Walls</th><td>north, east, west — south side open</td></tr>
+          <tr><th scope="row">East wall storage run (proposal)</th><td>20 ft along east wall, about 2 ft deep</td></tr>
+          <tr><th scope="row">Zone 1 &middot; Sheet goods, south end (proposal)</th><td>about 6 ft of wall, vertical slots</td></tr>
+          <tr><th scope="row">Zone 2 &middot; Lumber rack, middle (proposal)</th><td>about 8 ft of wall, cantilever arms</td></tr>
+          <tr><th scope="row">Zone 3 &middot; Shelving, north end (proposal)</th><td>about 6 ft of wall, two bays</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ THE PORCH ============ -->
+  <section class="page" id="view-porch" aria-label="The Porch" hidden>
+    <a class="back" href="#projects"><span aria-hidden="true">&larr;</span> All projects</a>
+    <div class="title-row">
+      <h2 class="title">The Porch</h2>
+      <span class="badge idea">Idea</span>
+    </div>
+    <div class="empty">
+      <h3>Details to come</h3>
+      <p>The Porch is a new project, just getting started. Measurements, sketches, and plans will land here as they take shape.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Woodworking — Robert Fant&rsquo;s projects</span>
+    <span><a href="#projects">All projects</a> &middot; <a href="#shed">The Shed</a> &middot; <a href="#porch">The Porch</a></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Routing: one file, three views ---------- */
+  var views = { projects:"view-home", shed:"view-shed", porch:"view-porch" };
+  var modelStarted = false;
+  function route(){
+    var key = (location.hash || "").replace("#","").toLowerCase();
+    if(!views[key]) key = "projects";
+    for(var k in views){
+      document.getElementById(views[k]).hidden = (k !== key);
+    }
+    document.title = key === "shed" ? "The Shed — Woodworking"
+      : key === "porch" ? "The Porch — Woodworking"
+      : "Woodworking — Robert Fant's projects";
+    window.scrollTo(0,0);
+    if(key === "shed"){
+      if(!modelStarted){ modelStarted = true; initModel(); }
+      else if(window.__shedResize) window.__shedResize();
+    }
+  }
+  window.addEventListener("hashchange", route);
+
+  /* ---------- Interactive 3D shed model ----------
+     Hand-drawn on canvas (painter's algorithm), to scale, in feet.
+     +x = east, +z = south, +y = up. No libraries, no network. */
+  function initModel(){
+    var stage = document.getElementById("stage");
+    var canvas = document.getElementById("shed-canvas");
+    var ctx = canvas.getContext("2d");
+    if(!ctx) return;
+
+    var W = 18, D = 20, H_SOUTH = 18, H_NORTH = 17, WALL_T = 0.35;
+    var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function shade(hex, m){
+      var n = parseInt(hex.slice(1), 16);
+      var r = Math.min(255, Math.round(((n>>16)&255)*m));
+      var g = Math.min(255, Math.round(((n>>8)&255)*m));
+      var b = Math.min(255, Math.round((n&255)*m));
+      return "rgb("+r+","+g+","+b+")";
+    }
+
+    var faces = [];   // {pts, fill, group, stroke}
+    var lines = [];   // {a, b, group}
+    function quad(a,b,c,d,fill,group,stroke){
+      faces.push({pts:[a,b,c,d], fill:fill, group:group||null, stroke:stroke||null});
+    }
+    function quadGrid(a,b,c,d,nu,nv,fillFn,group,stroke){
+      // a-b top edge, d-c bottom edge (a..b..c..d in order); subdivide for sorting/texture
+      function lerp(p,q,t){ return [p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t, p[2]+(q[2]-p[2])*t]; }
+      for(var i=0;i<nu;i++) for(var j=0;j<nv;j++){
+        var t0=i/nu, t1=(i+1)/nu, s0=j/nv, s1=(j+1)/nv;
+        var p00=lerp(lerp(a,b,t0),lerp(d,c,t0),s0), p10=lerp(lerp(a,b,t1),lerp(d,c,t1),s0);
+        var p11=lerp(lerp(a,b,t1),lerp(d,c,t1),s1), p01=lerp(lerp(a,b,t0),lerp(d,c,t0),s1);
+        quad(p00,p10,p11,p01, fillFn(i,j), group, stroke===undefined?"rgba(43,33,24,0.14)":stroke);
+      }
+    }
+    function rot(p, rx, rz){
+      var x=p[0], y=p[1], z=p[2], t;
+      if(rz){ var cz=Math.cos(rz), sz=Math.sin(rz); t=x*cz-y*sz; y=x*sz+y*cz; x=t; }
+      if(rx){ var cx=Math.cos(rx), sx=Math.sin(rx); t=y*cx-z*sx; z=y*sx+z*cx; y=t; }
+      return [x,y,z];
+    }
+    function box(cx,cy,cz,sx,sy,sz,hex,group,rx,rz){
+      var hx=sx/2, hy=sy/2, hz=sz/2;
+      var c=[[-hx,-hy,-hz],[hx,-hy,-hz],[hx,hy,-hz],[-hx,hy,-hz],
+             [-hx,-hy,hz],[hx,-hy,hz],[hx,hy,hz],[-hx,hy,hz]].map(function(p){
+        var q=rot(p,rx||0,rz||0); return [q[0]+cx,q[1]+cy,q[2]+cz];
+      });
+      var F=[[4,5,6,7,1.00],[1,0,3,2,0.68],[5,1,2,6,0.86],[0,4,7,3,0.76],[7,6,2,3,1.10],[0,1,5,4,0.5]];
+      for(var i=0;i<F.length;i++){
+        var f=F[i];
+        quad(c[f[0]],c[f[1]],c[f[2]],c[f[3]], shade(hex,f[4]), group, "rgba(43,33,24,0.20)");
+      }
+    }
+    function blob(cx,cy,cz,r,hex){
+      var top=[cx,cy+r,cz], bot=[cx,cy-r*0.8,cz];
+      var ring=[];
+      for(var i=0;i<6;i++){
+        var a=i/6*Math.PI*2;
+        ring.push([cx+Math.cos(a)*r, cy, cz+Math.sin(a)*r]);
+      }
+      for(var j=0;j<6;j++){
+        var p=ring[j], q=ring[(j+1)%6];
+        faces.push({pts:[top,q,p], fill:shade(hex, j%2?0.95:1.08), group:null, stroke:"rgba(43,33,24,0.12)"});
+        faces.push({pts:[bot,p,q], fill:shade(hex, j%2?0.62:0.72), group:null, stroke:"rgba(43,33,24,0.12)"});
+      }
+    }
+
+    /* Ground, gravel apron, floor slab */
+    quadGrid([-80,0,-80],[80,0,-80],[80,-0.32,80],[-80,-0.32,80],1,1,function(){return "#000";},null);
+    faces.pop(); // replaced by flat ground below (kept simple for horizon)
+    quadGrid([-85,-0.32,-85],[85,-0.32,-85],[85,-0.32,85],[-85,-0.32,85],10,10,
+      function(i,j){ return shade((i+j)%2?"#8da068":"#8a9c64", dark?0.55:1); }, null, null);
+    box(0,-0.27,D/2+4.4, W+6,0.12,9, "#b9ac96", null);
+    box(0,-0.16,0, W,0.32,D, "#b7b0a2", null);
+    quadGrid([-W/2,0.01,-D/2],[W/2,0.01,-D/2],[W/2,0.01,D/2],[-W/2,0.01,D/2],9,10,
+      function(i,j){ return shade((i+j)%2?"#beb6a6":"#b2a996",1); }, null);
+
+    /* Walls — plank segments; side walls follow the roof slope */
+    var plankA="#9a6b42", plankB="#a97a4e";
+    var i, z, h;
+    for(i=0;i<9;i++){ // north wall, 17 ft
+      box(-W/2+1+i*2, H_NORTH/2, -D/2+WALL_T/2, 2, H_NORTH, WALL_T, i%2?plankB:plankA, null);
+    }
+    for(i=0;i<10;i++){ // east + west walls, 18 ft south → 17 ft north
+      z = -D/2+1+i*2;
+      h = H_NORTH + ((z+1+D/2)/D)*(H_SOUTH-H_NORTH);
+      box( W/2-WALL_T/2, h/2, z, WALL_T, h, 2, i%2?plankA:plankB, null);
+      box(-W/2+WALL_T/2, h/2, z, WALL_T, h, 2, i%2?plankB:plankA, null);
+    }
+    /* Interior studs */
+    var stud="#c9a06c";
+    for(i=0;i<=10;i++){
+      z=-D/2+i*2; h=H_NORTH+((z+D/2)/D)*(H_SOUTH-H_NORTH);
+      box( W/2-WALL_T-0.14, h/2, z, 0.28, h, 0.42, stud, null);
+      box(-W/2+WALL_T+0.14, h/2, z, 0.28, h, 0.42, stud, null);
+    }
+    for(i=0;i<=9;i++) box(-W/2+i*2, H_NORTH/2, -D/2+WALL_T+0.14, 0.42, H_NORTH, 0.28, stud, null);
+
+    /* Open south face: corner posts, header beam, knee braces */
+    var trim="#5d3d22";
+    box(-W/2+0.33, H_SOUTH/2, D/2-0.33, 0.65, H_SOUTH, 0.65, trim, null);
+    box( W/2-0.33, H_SOUTH/2, D/2-0.33, 0.65, H_SOUTH, 0.65, trim, null);
+    box(0, H_SOUTH-0.55, D/2-0.28, W, 1.1, 0.55, trim, null);
+    box(-(W/2-1.55), H_SOUTH-2.6, D/2-0.33, 0.4, 4.4, 0.4, trim, null, 0, -Math.PI/4);
+    box( (W/2-1.55), H_SOUTH-2.6, D/2-0.33, 0.4, 4.4, 0.4, trim, null, 0,  Math.PI/4);
+
+    /* Single-slope roof (standing-seam strips) + rafters */
+    var slope=Math.atan2(H_SOUTH-H_NORTH,D);
+    var roofLen=Math.hypot(D,H_SOUTH-H_NORTH)+1.8;
+    var roofY=(H_SOUTH+H_NORTH)/2+0.3;
+    (function(){
+      // top surface, subdivided along x for seams and along z for sorting
+      var nu=14, nv=10;
+      for(var a=0;a<nu;a++) for(var b=0;b<nv;b++){
+        function pt(u,v){
+          var x=-(W+1.4)/2+(W+1.4)*u;
+          var zz=-roofLen/2+roofLen*v;
+          var q=rot([x,0.14,zz],-slope,0);
+          return [q[0], q[1]+roofY, q[2]];
+        }
+        quad(pt(a/nu,b/nv),pt((a+1)/nu,b/nv),pt((a+1)/nu,(b+1)/nv),pt(a/nu,(b+1)/nv),
+          shade(a%2?"#75837a":"#66756b",1), "roof", "rgba(43,33,24,0.22)");
+      }
+      for(var a2=0;a2<nu;a2++) for(var b2=0;b2<nv;b2++){
+        function ptU(u,v){
+          var x=-(W+1.4)/2+(W+1.4)*u;
+          var zz=-roofLen/2+roofLen*v;
+          var q=rot([x,-0.14,zz],-slope,0);
+          return [q[0], q[1]+roofY, q[2]];
+        }
+        quad(ptU(a2/nu,b2/nv),ptU((a2+1)/nu,b2/nv),ptU((a2+1)/nu,(b2+1)/nv),ptU(a2/nu,(b2+1)/nv),
+          shade("#6b5a44",1), "roof", "rgba(43,33,24,0.18)");
+      }
+      for(var r=0;r<=9;r++){
+        for(var seg=0;seg<5;seg++){
+          var segLen=(roofLen-1.4)/5, zc=-(roofLen-1.4)/2+segLen*(seg+0.5);
+          var qc=rot([0,0,zc],-slope,0);
+          box(-W/2+r*2,(H_SOUTH+H_NORTH)/2-0.12+qc[1],qc[2], 0.32,0.55,segLen, stud, "roof", -slope, 0);
+        }
+      }
+    })();
+
+    /* ===== East-wall storage proposal, ~2 ft deep, three zones ===== */
+    var frame="#8a5a33", shelf="#b0824f", steel="#4c565e";
+    var ply="#d9b47e", ply2="#c7a165";
+    var boards=["#d8b47f","#c9a06c","#e2c48f","#b98d58"];
+    var WALL_IN=W/2-WALL_T-0.28, DEPTH=2.1;
+    var X_BACK=WALL_IN-0.15, X_FRONT=X_BACK-DEPTH, X_MID=(X_BACK+X_FRONT)/2;
+
+    // tinted floor strips marking the three zones
+    [[4,10,"rgba(95,113,97,0.35)"],[-4,4,"rgba(95,113,97,0.5)"],[-10,-4,"rgba(95,113,97,0.28)"]]
+    .forEach(function(zn){
+      quad([X_FRONT-0.2,0.03,zn[0]],[X_BACK+0.2,0.03,zn[0]],[X_BACK+0.2,0.03,zn[1]],[X_FRONT-0.2,0.03,zn[1]],
+        zn[2], "storage", null);
+    });
+
+    // Zone 1 (south, z 4..10): vertical sheet goods
+    box(X_MID,0.18,7, DEPTH+0.3,0.35,6, frame, "storage");
+    box(X_FRONT+0.15,8.6,7, 0.3,0.4,6, frame, "storage");
+    [4.25,7,9.75].forEach(function(zz){ box(X_FRONT+0.15,4.3,zz, 0.28,8.6,0.28, frame, "storage"); });
+    for(i=0;i<6;i++) box(X_BACK-0.35-i*0.3,4.15,6.55, 0.13,8,4.4, i%2?ply2:ply, "storage", 0,-0.07);
+    for(i=0;i<4;i++) box(X_BACK-0.4-i*0.28,2.75,9.35, 0.11,5.2,1.15, i%2?ply:ply2, "storage", 0,-0.07);
+    box(X_FRONT-1.15,4.05,6.55, 0.13,8,4.4, ply, "storage", 0,-0.045); // one sheet pulled out
+
+    // Zone 2 (middle, z -4..4): cantilever lumber rack
+    [-3.6,-1.2,1.2,3.6].forEach(function(zz){
+      box(X_BACK-0.25,5.75,zz, 0.42,11.5,0.42, steel, "storage");
+      box(X_MID,0.15,zz, DEPTH+0.5,0.3,0.5, steel, "storage");
+      [1.6,4.2,6.8,9.4].forEach(function(hy){
+        box(X_MID+0.05,hy,zz, DEPTH+0.35,0.26,0.3, steel, "storage", 0,0.045);
+        box(X_FRONT-0.28,hy+0.32,zz, 0.24,0.7,0.3, steel, "storage");
+      });
+    });
+    [[1.85,4,7.8],[4.45,3,7.8],[7.05,4,7.4],[9.65,2,7.8]].forEach(function(lv,li){
+      for(var r=0;r<lv[1];r++) for(var cIdx=0;cIdx<3;cIdx++){
+        box(X_BACK-0.75-cIdx*0.62, lv[0]+r*0.27, ((r*3+cIdx+li)%3-1)*0.12,
+          0.55,0.24, lv[2]-((r+cIdx)%3)*0.35, boards[(li*3+r+cIdx)%4], "storage");
+      }
+    });
+
+    // Zone 3 (north, z -10..-4): two shelving bays
+    var binCols=["#7a8b6f","#a9713f","#5f7186","#96604a"];
+    [[-9.7,-6.9],[-6.7,-4.1]].forEach(function(bayZ,bay){
+      var z0=bayZ[0], z1=bayZ[1], zc=(z0+z1)/2, zw=z1-z0;
+      [z0+0.15,z1-0.15].forEach(function(zz){
+        box(X_FRONT+0.16,5.25,zz, 0.32,10.5,0.32, frame, "storage");
+        box(X_BACK-0.16,5.25,zz, 0.32,10.5,0.32, frame, "storage");
+      });
+      var shelfYs=[0.5,3.1,5.7,8.3,10.5];
+      shelfYs.forEach(function(y){ box(X_MID,y,zc, DEPTH,0.22,zw, shelf, "storage"); });
+      for(var s=0;s<2;s++) for(var r=0;r<4;r++){
+        box(X_MID, shelfYs[s]+0.24+r*0.25, zc, 1.5,0.22, zw-0.7-(r%2)*0.5,
+          boards[(bay+s+r)%4], "storage");
+      }
+      for(var s2=2;s2<4;s2++) for(var b=0;b<2;b++){
+        var bc=binCols[(bay*2+s2+b)%4];
+        box(X_MID, shelfYs[s2]+0.96, z0+0.85+b*1.35, 1.65,1.7,1.15, bc, "storage");
+        box(X_MID, shelfYs[s2]+1.89, z0+0.85+b*1.35, 1.78,0.18,1.28, bc, "storage");
+      }
+    });
+
+    /* Dimension lines + north arrow (shown with labels) */
+    function dim(a,b){ lines.push({a:a,b:b,group:"labels"}); }
+    dim([-W/2,0.25,D/2+2.2],[W/2,0.25,D/2+2.2]);
+    dim([-W/2,0.25,D/2+1.6],[-W/2,0.25,D/2+2.8]);
+    dim([ W/2,0.25,D/2+1.6],[ W/2,0.25,D/2+2.8]);
+    dim([-W/2-2.2,0.25,-D/2],[-W/2-2.2,0.25,D/2]);
+    dim([-W/2-2.8,0.25,-D/2],[-W/2-1.6,0.25,-D/2]);
+    dim([-W/2-2.8,0.25, D/2],[-W/2-1.6,0.25, D/2]);
+    dim([W/2+1.8,0,D/2],[W/2+1.8,H_SOUTH,D/2]);
+    dim([W/2+1.2,H_SOUTH,D/2],[W/2+2.4,H_SOUTH,D/2]);
+    dim([W/2+1.2,0,D/2],[W/2+2.4,0,D/2]);
+    // north arrow on the ground, southwest of the shed
+    var ax=-W/2-5.5, az=D/2+3;
+    quad([ax-0.18,0.06,az+2.5],[ax+0.18,0.06,az+2.5],[ax+0.18,0.06,az-2.5],[ax-0.18,0.06,az-2.5],
+      "#4a3520","labels",null);
+    faces.push({pts:[[ax-0.95,0.06,az-2.3],[ax+0.95,0.06,az-2.3],[ax,0.06,az-4.5]],
+      fill:"#4a3520",group:"labels",stroke:null});
+
+    /* Trees for scale */
+    function tree(x,zz,s){
+      box(x,3*s-0.3,zz, 0.7*s,6*s,0.7*s, "#5d4630", null);
+      blob(x,8.6*s-0.3,zz,3.6*s,"#5e7a4a");
+      blob(x-2*s,7.2*s-0.3,zz+0.6*s,2.6*s,"#6d8a55");
+      blob(x+2.1*s,7.4*s-0.3,zz-0.5*s,2.7*s,"#5e7a4a");
+      blob(x+0.4*s,10.4*s-0.3,zz+0.3*s,2.5*s,"#6d8a55");
+    }
+    tree(-24,-14,1.25); tree(25,-18,1.45); tree(-27,10,1.0); tree(28,14,0.9);
+
+    /* HTML labels projected over the canvas */
+    var labelDefs=[
+      {t:"18 ft wide",        p:[0,2.4,D/2+2.0],        cls:""},
+      {t:"20 ft deep",        p:[-W/2-2.4,1.7,0],       cls:""},
+      {t:"18 ft high",        p:[W/2+0.9,H_SOUTH/2,D/2+1.2],cls:""},
+      {t:"SOUTH — OPEN",      p:[0,H_SOUTH+3.1,D/2+0.5],cls:"open"},
+      {t:"NORTH · ~17 ft",    p:[-5,H_NORTH+3.6,-D/2-0.5],cls:""},
+      {t:"EAST",              p:[W/2+2.6,3.2,0],        cls:"minor"},
+      {t:"WEST",              p:[-W/2-2.6,3.2,0],       cls:"minor"},
+      {t:"N",                 p:[ax,1.5,az-5.6],        cls:""},
+      {t:"1 · Sheet goods",   p:[X_FRONT-2.6,9.6,7.5],  cls:"zone", group:"storage"},
+      {t:"2 · Lumber rack",   p:[X_FRONT-2.0,14.2,0],   cls:"zone", group:"storage"},
+      {t:"3 · Shelving",      p:[X_FRONT-4.6,10.6,-7.5],cls:"zone", group:"storage"}
+    ];
+    labelDefs.forEach(function(L){
+      var el=document.createElement("span");
+      el.className="tag "+L.cls; el.textContent=L.t; el.setAttribute("aria-hidden","true");
+      stage.appendChild(el); L.el=el;
+    });
+
+    /* Camera + controls */
+    var cam={az:-0.34, el:0.30, dist:46, tx:1, ty:6.5, tz:0};
+    var show={roof:true, storage:true, labels:true};
+    var cw=300, ch=400, dpr=1;
+
+    function resize(){
+      var r=stage.getBoundingClientRect();
+      cw=Math.max(280,r.width); ch=Math.max(320,r.height);
+      dpr=Math.min(window.devicePixelRatio||1,2);
+      canvas.width=Math.round(cw*dpr); canvas.height=Math.round(ch*dpr);
+      render();
+    }
+    window.__shedResize=resize;
+    if(window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+    window.addEventListener("resize", resize);
+
+    function render(){
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      var sky=ctx.createLinearGradient(0,0,0,ch);
+      if(dark){ sky.addColorStop(0,"#33424e"); sky.addColorStop(0.65,"#5a6a66"); sky.addColorStop(1,"#6d7a63"); }
+      else{ sky.addColorStop(0,"#bcd6e6"); sky.addColorStop(0.65,"#d8e6ec"); sky.addColorStop(1,"#e9e4d2"); }
+      ctx.fillStyle=sky; ctx.fillRect(0,0,cw,ch);
+
+      var el=Math.max(0.05,Math.min(1.35,cam.el));
+      var dist=cam.dist*(cw<520?1.06:1);
+      var cp=[cam.tx+dist*Math.cos(el)*Math.sin(cam.az),
+              cam.ty+dist*Math.sin(el),
+              cam.tz+dist*Math.cos(el)*Math.cos(cam.az)];
+      function sub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+      function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+      function norm(a){var l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l];}
+      function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+      var fwd=norm(sub([cam.tx,cam.ty,cam.tz],cp));
+      var right=norm(cross(fwd,[0,1,0]));
+      var up=cross(right,fwd);
+      var focal=(ch/2)/Math.tan((cw<520?0.49:0.40)); // ~56° / ~46° vertical fov
+      function project(p){
+        var d=sub(p,cp), cz=dot(d,fwd);
+        if(cz<1) return null;
+        return [cw/2+dot(d,right)*focal/cz, ch/2-dot(d,up)*focal/cz, cz];
+      }
+
+      var draw=[];
+      for(var fi=0;fi<faces.length;fi++){
+        var f=faces[fi];
+        if(f.group==="roof"&&!show.roof) continue;
+        if(f.group==="storage"&&!show.storage) continue;
+        if(f.group==="labels"&&!show.labels) continue;
+        var pts=[], depth=0, ok=true;
+        for(var pi=0;pi<f.pts.length;pi++){
+          var pr=project(f.pts[pi]);
+          if(!pr){ ok=false; break; }
+          pts.push(pr); depth+=pr[2];
+        }
+        if(ok) draw.push({pts:pts, depth:depth/f.pts.length, fill:f.fill, stroke:f.stroke});
+      }
+      draw.sort(function(a,b){return b.depth-a.depth;});
+      for(var di=0;di<draw.length;di++){
+        var d2=draw[di];
+        ctx.beginPath();
+        ctx.moveTo(d2.pts[0][0],d2.pts[0][1]);
+        for(var pj=1;pj<d2.pts.length;pj++) ctx.lineTo(d2.pts[pj][0],d2.pts[pj][1]);
+        ctx.closePath();
+        ctx.fillStyle=d2.fill; ctx.fill();
+        if(d2.stroke){ ctx.strokeStyle=d2.stroke; ctx.lineWidth=1; ctx.stroke(); }
+      }
+      if(show.labels){
+        ctx.strokeStyle=dark?"rgba(242,232,216,0.85)":"rgba(74,53,32,0.9)";
+        ctx.lineWidth=1.6;
+        lines.forEach(function(L){
+          var a=project(L.a), b=project(L.b);
+          if(!a||!b) return;
+          ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+        });
+      }
+      labelDefs.forEach(function(L){
+        var visible=show.labels && !(L.group==="storage"&&!show.storage);
+        var pr=visible?project(L.p):null;
+        if(!pr || pr[0]<-70 || pr[0]>cw+70 || pr[1]<-30 || pr[1]>ch+30){
+          L.el.style.display="none"; return;
+        }
+        L.el.style.display="";
+        L.el.style.left=pr[0]+"px"; L.el.style.top=pr[1]+"px";
+      });
+    }
+
+    /* Pointer: drag to spin, pinch to zoom, two-finger pan, wheel zoom */
+    var pointers={}, pinchDist=0, pinchMid=null;
+    canvas.addEventListener("pointerdown",function(e){
+      canvas.setPointerCapture(e.pointerId);
+      pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+      pinchDist=0; pinchMid=null;
+    });
+    canvas.addEventListener("pointermove",function(e){
+      var prev=pointers[e.pointerId];
+      if(!prev) return;
+      var dx=e.clientX-prev.x, dy=e.clientY-prev.y;
+      pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+      var ids=Object.keys(pointers);
+      if(ids.length===1){
+        cam.az-=dx*0.006;
+        cam.el=Math.max(0.05,Math.min(1.35,cam.el+dy*0.005));
+        render();
+      }else if(ids.length===2){
+        var a=pointers[ids[0]], b=pointers[ids[1]];
+        var nd=Math.hypot(a.x-b.x,a.y-b.y);
+        var mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+        if(pinchDist>0){
+          cam.dist=Math.max(22,Math.min(95,cam.dist*pinchDist/nd));
+          if(pinchMid){
+            cam.tx-=(mid.x-pinchMid.x)*0.03;
+            cam.ty+=(mid.y-pinchMid.y)*0.03;
+            cam.tx=Math.max(-14,Math.min(14,cam.tx));
+            cam.ty=Math.max(1,Math.min(16,cam.ty));
+          }
+        }
+        pinchDist=nd; pinchMid=mid;
+        render();
+      }
+    });
+    function endPointer(e){ delete pointers[e.pointerId]; pinchDist=0; pinchMid=null; }
+    canvas.addEventListener("pointerup",endPointer);
+    canvas.addEventListener("pointercancel",endPointer);
+    canvas.addEventListener("wheel",function(e){
+      e.preventDefault();
+      cam.dist=Math.max(22,Math.min(95,cam.dist*(e.deltaY>0?1.09:0.92)));
+      render();
+    },{passive:false});
+    canvas.addEventListener("keydown",function(e){
+      var used=true;
+      if(e.key==="ArrowLeft") cam.az+=0.12;
+      else if(e.key==="ArrowRight") cam.az-=0.12;
+      else if(e.key==="ArrowUp") cam.el=Math.min(1.35,cam.el+0.08);
+      else if(e.key==="ArrowDown") cam.el=Math.max(0.05,cam.el-0.08);
+      else if(e.key==="+"||e.key==="=") cam.dist=Math.max(22,cam.dist*0.9);
+      else if(e.key==="-"||e.key==="_") cam.dist=Math.min(95,cam.dist*1.1);
+      else used=false;
+      if(used){ e.preventDefault(); render(); }
+    });
+
+    /* View buttons + toggles */
+    var viewBtns=Array.prototype.slice.call(document.querySelectorAll(".view-btn"));
+    var views3d={
+      corner:{az:-0.34,el:0.30,dist:46,tx:1,ty:6.5,tz:0},
+      south:{az:0,el:0.14,dist:46,tx:0,ty:8,tz:0},
+      east:{az:-0.85,el:0.28,dist:38,tx:5,ty:5.5,tz:-1},
+      top:{az:-0.25,el:1.25,dist:58,tx:0,ty:0,tz:0.5}
+    };
+    function setToggle(id,on,label){
+      var btn=document.getElementById(id);
+      btn.setAttribute("aria-pressed",on?"true":"false");
+      btn.textContent=label+" "+(on?"on":"off");
+    }
+    function goView(name){
+      viewBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.view===name?"true":"false"); });
+      if(name==="top"&&show.roof){ show.roof=false; setToggle("toggle-roof",false,"Roof"); }
+      if(name==="east"&&!show.storage){ show.storage=true; setToggle("toggle-storage",true,"Storage"); }
+      var target=views3d[name];
+      // shortest azimuth path
+      var from={az:cam.az,el:cam.el,dist:cam.dist,tx:cam.tx,ty:cam.ty,tz:cam.tz};
+      var dAz=((target.az-from.az+Math.PI*3)%(Math.PI*2))-Math.PI;
+      if(reduced){
+        cam.az=from.az+dAz; cam.el=target.el; cam.dist=target.dist;
+        cam.tx=target.tx; cam.ty=target.ty; cam.tz=target.tz; render(); return;
+      }
+      var t0=null;
+      function step(ts){
+        if(!t0) t0=ts;
+        var t=Math.min(1,(ts-t0)/480), e=1-Math.pow(1-t,3);
+        cam.az=from.az+dAz*e;
+        cam.el=from.el+(target.el-from.el)*e;
+        cam.dist=from.dist+(target.dist-from.dist)*e;
+        cam.tx=from.tx+(target.tx-from.tx)*e;
+        cam.ty=from.ty+(target.ty-from.ty)*e;
+        cam.tz=from.tz+(target.tz-from.tz)*e;
+        render();
+        if(t<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    viewBtns.forEach(function(b){
+      b.addEventListener("click",function(){ goView(b.dataset.view); });
+    });
+    [["toggle-roof","roof","Roof"],["toggle-storage","storage","Storage"],["toggle-labels","labels","Labels"]]
+    .forEach(function(cfg){
+      document.getElementById(cfg[0]).addEventListener("click",function(){
+        show[cfg[1]]=!show[cfg[1]];
+        setToggle(cfg[0],show[cfg[1]],cfg[2]);
+        render();
+      });
+    });
+
+    resize();
+  }
+
+  route();
+})();
+</script>
+</body>
+</html>
